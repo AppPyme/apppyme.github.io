@@ -13,9 +13,7 @@
             --white: #FFFFFF;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
@@ -55,9 +53,7 @@
             transition: color 0.3s;
         }
 
-        nav a:hover {
-            color: var(--cyan-accent);
-        }
+        nav a:hover { color: var(--cyan-accent); }
 
         /* Header */
         header { 
@@ -111,9 +107,7 @@
             transition: transform 0.2s; 
         }
 
-        .btn-whatsapp:hover { 
-            transform: scale(1.05); 
-        }
+        .btn-whatsapp:hover { transform: scale(1.05); }
 
         .benefits { 
             display: flex; 
@@ -132,12 +126,96 @@
             border-top: 4px solid var(--cyan-accent); 
         }
 
-        .card h3 { 
-            color: var(--primary-blue); 
-            margin-top: 0; 
+        .card h3 { color: var(--primary-blue); margin-top: 0; }
+
+        /* Estilos de Galería Deslizante */
+        .slider-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 10px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
         }
 
-        /* Estilos del Formulario de Contacto */
+        .slider-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .slider-container::-webkit-scrollbar-thumb {
+            background: var(--cyan-accent);
+            border-radius: 10px;
+        }
+
+        .gallery-card {
+            flex: 0 0 280px;
+            scroll-snap-align: center;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            text-align: left;
+            transition: transform 0.2s;
+        }
+
+        .gallery-card:hover { transform: translateY(-5px); }
+
+        .gallery-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .gallery-info {
+            padding: 15px;
+        }
+
+        .gallery-info h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-blue);
+            font-size: 1.1em;
+        }
+
+        .gallery-info p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Modal Lightbox (Ampliación) */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 25, 47, 0.9);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .lightbox-modal img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,210,181,0.4);
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* Formulario de Contacto */
         .contact-form {
             background: white;
             padding: 30px;
@@ -147,9 +225,7 @@
             text-align: left;
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+        .form-group { margin-bottom: 20px; }
 
         .form-group label {
             display: block;
@@ -204,6 +280,7 @@
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#quienes-somos">Quiénes Somos</a></li>
             <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Ejemplos</a></li>
             <li><a href="#contacto">Contacto</a></li>
         </ul>
     </nav>
@@ -219,13 +296,13 @@
         <h2 class="section-title">Quiénes Somos</h2>
         <p style="font-size: 1.1em; line-height: 1.6; max-width: 800px; margin: auto;">
             En <strong>AppPyme 📲</strong> ayudamos a pequeñas y medianas empresas a crecer y destacarse en el mundo digital con aplicaciones móviles 📱 profesionales para Android.
-            Nos enfocamos en crear experiencias simples, útiles y efectivas que acercan tu negocio 🏪 a miles de personas, permitiéndote competir en igualdad de condiciones con las grandes marcas.
+            Nos enfocamos en crear experiencias simples, útiles y efectivas que acercan tu negocio 🏪 a miles de personas.
         </p>
     </section>
 
     <hr style="width: 80%; border: 0.5px solid #ddd; margin: auto;">
 
-    <!-- Sección Servicios / Por qué estar en Play Store -->
+    <!-- Sección Servicios -->
     <section id="servicios" class="container">
         <h2 class="section-title">¿Por qué estar en Google Play Store?</h2>
         <p>El 95% de las personas en el mundo posee un teléfono móvil. Destacate de tu competencia, automatiza tus consultas y genera ventas recurrentes con tu propia aplicación.</p>
@@ -252,13 +329,55 @@
 
     <hr style="width: 80%; border: 0.5px solid #ddd; margin: auto;">
 
-    <!-- Sección Contacto con Formulario -->
+    <!-- Sección Galería de Ejemplos -->
+    <section id="galeria" class="container">
+        <h2 class="section-title">Nuestras Soluciones en Acción</h2>
+        <p>Hacé clic en cualquier imagen para ampliarla y ver los detalles.</p>
+
+        <div class="slider-container">
+            <!-- Tarjeta 1 -->
+            <div class="gallery-card">
+                <img src="Logo AppPyme.png" alt="App para Gastronomía" onclick="openLightbox(this.src, 'App Gastronómica - Catálogo de productos, pedidos online y reservas directas.')">
+                <div class="gallery-info">
+                    <h4>App Gastronómica</h4>
+                    <p>Ideal para restaurantes, panaderías y locales de comida con menú digital y pedidos directos.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="gallery-card">
+                <img src="Logo AppPyme.png" alt="App para Servicios y Turnos" onclick="openLightbox(this.src, 'App de Turnos - Gestión de citas automáticas para peluquerías, clínicas o gimnasios.')">
+                <div class="gallery-info">
+                    <h4>Gestión de Turnos</h4>
+                    <p>Automatizá reservas para centros de estética, gimnasios, barberías y profesionales independientes.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="gallery-card">
+                <img src="Logo AppPyme.png" alt="App Tienda Online / Catálogo" onclick="openLightbox(this.src, 'App E-commerce - Muestra tus productos con precios, ofertas y botón de compra.')">
+                <div class="gallery-info">
+                    <h4>Tienda & Catálogo</h4>
+                    <p>Mostrá tus productos de indumentaria, repuestos o bazar directamente en la pantalla del cliente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Lightbox para Ampliación de Imagen -->
+    <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="Ampliación">
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+
+    <hr style="width: 80%; border: 0.5px solid #ddd; margin: auto;">
+
+    <!-- Sección Contacto -->
     <section id="contacto" class="container">
         <h2 class="section-title">Contacto</h2>
         <p>Dejanos tu consulta y te responderemos a la brevedad para asesorarte en la app de tu negocio.</p>
 
         <div class="contact-form">
-            <!-- Formulario listo para usar vía Formspree -->
             <form action="https://formspree.io/f/appymesolucionesmoviles@gmail.com" method="POST">
                 <div class="form-group">
                     <label for="nombre">Nombre / Empresa:</label>
@@ -286,6 +405,19 @@
         <p>AppPyme - Soluciones Móviles | Tel: +54 351 731 7454</p>
         <p>Instagram: <a href="https://instagram.com/appymesolucionesmoviles" target="_blank">@appymesolucionesmoviles</a> | Facebook: /AppPyme | appymesolucionesmoviles@gmail.com</p>
     </footer>
+
+    <!-- Script JavaScript para Lightbox -->
+    <script>
+        function openLightbox(src, caption) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').innerText = caption;
+            document.getElementById('lightboxModal').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').style.display = 'none';
+        }
+    </script>
 
 </body>
 </html>
