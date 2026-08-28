@@ -10,58 +10,281 @@
             --cyan-accent: #00D2B5;
             --light-bg: #F4F7F6;
             --text-dark: #333333;
+            --white: #FFFFFF;
         }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--light-bg); color: var(--text-dark); text-align: center; }
-        header { background-color: var(--primary-blue); color: white; padding: 50px 20px; }
-        h1 { margin: 0; font-size: 2.8em; letter-spacing: -1px; }
-        h1 span { color: var(--cyan-accent); }
-        p.subtitle { font-size: 1.3em; color: var(--cyan-accent); margin-top: 10px; font-weight: 500; }
-        .container { padding: 40px 20px; max-width: 900px; margin: auto; }
-        .btn-whatsapp { display: inline-block; background-color: #25D366; color: white; text-decoration: none; padding: 16px 36px; border-radius: 50px; font-weight: bold; font-size: 1.2em; margin-top: 25px; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3); transition: transform 0.2s; }
-        .btn-whatsapp:hover { transform: scale(1.05); }
-        .benefits { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 40px; gap: 20px; }
-        .card { background: white; padding: 25px; border-radius: 12px; flex: 1 1 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 4px solid var(--cyan-accent); }
-        .card h3 { color: var(--primary-blue); margin-top: 0; }
-        footer { background-color: var(--primary-blue); color: #8892B0; padding: 20px; font-size: 0.9em; margin-top: 50px; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--light-bg); 
+            color: var(--text-dark); 
+            text-align: center; 
+        }
+
+        /* Menú de Navegación Fijo */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-blue);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--cyan-accent);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.05em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cyan-accent);
+        }
+
+        /* Header */
+        header { 
+            background-color: var(--primary-blue); 
+            color: white; 
+            padding: 60px 20px 40px 20px; 
+        }
+
+        p.subtitle { 
+            font-size: 1.3em; 
+            color: var(--cyan-accent); 
+            margin-top: 10px; 
+            font-weight: 500; 
+        }
+
+        .container { 
+            padding: 50px 20px; 
+            max-width: 900px; 
+            margin: auto; 
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 2em;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 50%;
+            height: 3px;
+            background-color: var(--cyan-accent);
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+        }
+
+        .btn-whatsapp { 
+            display: inline-block; 
+            background-color: #25D366; 
+            color: white; 
+            text-decoration: none; 
+            padding: 16px 36px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            font-size: 1.2em; 
+            margin-top: 25px; 
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3); 
+            transition: transform 0.2s; 
+        }
+
+        .btn-whatsapp:hover { 
+            transform: scale(1.05); 
+        }
+
+        .benefits { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: space-between; 
+            margin-top: 40px; 
+            gap: 20px; 
+        }
+
+        .card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            flex: 1 1 250px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+            border-top: 4px solid var(--cyan-accent); 
+        }
+
+        .card h3 { 
+            color: var(--primary-blue); 
+            margin-top: 0; 
+        }
+
+        /* Estilos del Formulario de Contacto */
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--cyan-accent);
+            color: var(--primary-blue);
+        }
+
+        footer { 
+            background-color: var(--primary-blue); 
+            color: #8892B0; 
+            padding: 25px 20px; 
+            font-size: 0.9em; 
+            margin-top: 50px; 
+        }
+
+        footer a { color: var(--cyan-accent); text-decoration: none; }
     </style>
 </head>
 <body>
 
-    <header>
+    <!-- Menú Fijo -->
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#quienes-somos">Quiénes Somos</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header / Inicio -->
+    <header id="inicio">
         <img src="Logo AppPyme.png" alt="AppPyme Logo" style="max-width: 330px; height: auto; margin-bottom: 15px;">
         <p class="subtitle">Lleva tu PyME al Bolsillo de tus Clientes</p>
     </header>
 
-    <div class="container">
-        <h2>¿Por qué tu empresa debe estar en Google Play Store?</h2>
-        <p>El 95% de las personas en el mundo posee un teléfono móvil. Destacate de tu competencia, automatiza tus consultas y genera ventas recurrentes con tu propia aplicación profesional para Android.
-        En AppPyme 📲 ayudamos a pequeñas y medianas empresas a crecer y destacarse en el mundo digital con apps móviles📱 profesionales para Android.
-Nos enfocamos en crear experiencias simples, útiles y efectivas que acercan tu negocio 🏪 a miles de personas.
-Contactanos!</p>
+    <!-- Sección Quiénes Somos -->
+    <section id="quienes-somos" class="container">
+        <h2 class="section-title">Quiénes Somos</h2>
+        <p style="font-size: 1.1em; line-height: 1.6; max-width: 800px; margin: auto;">
+            En <strong>AppPyme 📲</strong> ayudamos a pequeñas y medianas empresas a crecer y destacarse en el mundo digital con aplicaciones móviles 📱 profesionales para Android.
+            Nos enfocamos en crear experiencias simples, útiles y efectivas que acercan tu negocio 🏪 a miles de personas, permitiéndote competir en igualdad de condiciones con las grandes marcas.
+        </p>
+    </section>
+
+    <hr style="width: 80%; border: 0.5px solid #ddd; margin: auto;">
+
+    <!-- Sección Servicios / Por qué estar en Play Store -->
+    <section id="servicios" class="container">
+        <h2 class="section-title">¿Por qué estar en Google Play Store?</h2>
+        <p>El 95% de las personas en el mundo posee un teléfono móvil. Destacate de tu competencia, automatiza tus consultas y genera ventas recurrentes con tu propia aplicación.</p>
 
         <div class="benefits">
             <div class="card">
                 <h3>Credibilidad</h3>
-                <p>Una App profesional posiciona tu marca al nivel de las grandes empresas.</p>
+                <p>Una App profesional en la tienda oficial posiciona tu marca al nivel de las grandes empresas.</p>
             </div>
             <div class="card">
                 <h3>Comunicación Directa</h3>
-                <p>Notificaciones push con 100% de alcance directo a la pantalla de tus clientes.</p>
+                <p>Notificaciones push con 100% de alcance directo a la pantalla de tus clientes sin intermediarios.</p>
             </div>
             <div class="card">
                 <h3>Ventas 24/7</h3>
-                <p>Facilita pedidos, reservas y catálogo de productos de forma automatizada.</p>
+                <p>Facilita pedidos, reservas y tu catálogo de productos de forma automatizada las 24 horas.</p>
             </div>
         </div>
 
         <a href="https://wa.me/543517317454?text=Hola%20AppPyme,%20quiero%20mas%20informacion%20sobre%20mi%20app" class="btn-whatsapp" target="_blank">
             Contactar por WhatsApp
         </a>
-    </div>
+    </section>
 
+    <hr style="width: 80%; border: 0.5px solid #ddd; margin: auto;">
+
+    <!-- Sección Contacto con Formulario -->
+    <section id="contacto" class="container">
+        <h2 class="section-title">Contacto</h2>
+        <p>Dejanos tu consulta y te responderemos a la brevedad para asesorarte en la app de tu negocio.</p>
+
+        <div class="contact-form">
+            <!-- Formulario listo para usar vía Formspree -->
+            <form action="https://formspree.io/f/appymesolucionesmoviles@gmail.com" method="POST">
+                <div class="form-group">
+                    <label for="nombre">Nombre / Empresa:</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan de Panadería Don José">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" required placeholder="tuemail@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono / WhatsApp:</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej: 3517317454">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje o Consulta:</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Contanos sobre tu negocio y qué te gustaría que haga la app..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Consulta</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
         <p>AppPyme - Soluciones Móviles | Tel: +54 351 731 7454</p>
-        <p>Instagram: @appymesolucionesmoviles | Facebook: /AppPyme | appymesolucionesmoviles@gmail.com</p>
+        <p>Instagram: <a href="https://instagram.com/appymesolucionesmoviles" target="_blank">@appymesolucionesmoviles</a> | Facebook: /AppPyme | appymesolucionesmoviles@gmail.com</p>
     </footer>
 
 </body>
